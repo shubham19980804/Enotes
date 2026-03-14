@@ -1,0 +1,60 @@
+This project is depend on tomcat server and mysql DB
+
+there are two ways you can test this project 
+
+1. import in eclipse then configure tomcate in eclipse and mysl connector jar for project and run it on server.
+
+2. install tomcat  pput this entire project in /webapp folder and mysql connector in /lib path of tomcat
+
+----------------------------------------------------------------------------------------------------------------------
+>> Install My sql and give db details in  dbConnection.java
+----------------------------------------------------------------------------------------------------------------------
+1. clone repo from github
+
+2. add it to eclipse (import directly from open project from folder)
+
+3. use Java8  ( properteis> Libraries> set JRE system lib 1.8)
+
+4. Add MySQL Connector to the user library path  (properteis> Libraries>add external jar)
+
+5. install tomcat 9 and configure it in Eclipse ( and add msql jar  from properteis> Target Runtime apply tomcate (if missing here configure it from perspective))
+
+6. Use a SQL Database and configure the connection details to make database and tables according to the code
+
+7. configure the Apache Tomcat Server and run on your localhost
+----------------------------------------------------------------------------------------------------------------------
+http://localhost:8080/EnotesProject/index.jsp    home page URL post deployment
+----------------------------------------------------------------------------------------------------------------------
+make sre to add below setting if error persist of class bnot found
+Right-click project > Properties.
+Select Deployment Assembly.
+Click Add > Java Build Path Entries > Select your MySQL JAR.
+----------------------------------------------------------------------------------------------------------------------
+-- Create enotes DB in DBB
+-- create user table with UserDetails feild
+CREATE TABLE user (
+    id INT NOT NULL AUTO_INCREMENT,
+    firstName VARCHAR(100) NOT NULL,
+    lastName VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    number VARCHAR(20),
+    password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id)
+);
+----------------------------------------------------------------------------------------------------------------------
+-- create post table with UserDetails feild
+CREATE TABLE post (
+    id INT NOT NULL AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    content TEXT,
+    pDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    uid INT NOT NULL, -- This represents your 'private UserDetails user'
+    PRIMARY KEY (id),
+    CONSTRAINT fk_user FOREIGN KEY (uid) REFERENCES user(id) ON DELETE CASCADE
+);
+
+
+
+
+
+
